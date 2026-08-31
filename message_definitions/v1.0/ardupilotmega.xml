@@ -2058,6 +2058,25 @@
       <field type="uint16_t[4]" name="rpm" units="rpm">RPM (eRPM).</field>
       <field type="uint16_t[4]" name="count">count of telemetry packets received (wraps at 65535).</field>
     </message>
+    <message id="11050" name="ENGINE_STATUS">
+      <description>Engine status data including oil pressures, temperatures, fuel quantity and exhaust gas temperatures.</description>
+      <field type="uint16_t" name="oil_pressure" units="cPa">Engine oil pressure</field>
+      <field type="uint16_t" name="lube_pressure" units="cPa">Lubricating oil pressure</field>
+      <field type="uint16_t" name="fuel_quantity" units="cL">Fuel quantity</field>
+      <field type="uint16_t" name="coolant_temp" units="cdegC">Coolant/water temperature</field>
+      <field type="uint16_t" name="oil_temp" units="cdegC">Oil temperature</field>
+      <field type="uint16_t" name="turbo_pressure" units="cPa">Turbocharger boost pressure</field>
+      <field type="uint16_t[4]" name="egt" units="cdegC">Exhaust gas temperatures for 4 cylinders</field>
+      <field type="float" name="lambda" units="ratio">Lambda value (1.0 = stoichiometric)</field>
+      <field type="uint16_t" name="gearbox_oil_temp" units="cdegC">Gearbox oil temperature</field>
+    </message>
+    <message id="11051" name="KST_SERVO_STATUS">
+      <description>KST CAN servo status: position, current and temperature for each servo.</description>
+      <field type="int16_t[32]" name="position" units="cdeg">Servo position in centidegrees (0.01 deg/LSB)</field>
+      <field type="uint16_t[32]" name="current" units="cA">Servo current in centiamps</field>
+      <field type="int8_t[32]" name="temperature" units="degC">Servo temperature in degrees Celsius</field>
+      <field type="uint32_t" name="servo_bm">Active servo bitmask</field>
+    </message>
     <message id="11060" name="NAMED_VALUE_STRING">
       <description>Send a key-value pair as string. The use of this message is discouraged for normal packets, but a quite efficient way for testing new messages and getting experimental debug output.</description>
       <field type="uint32_t" name="time_boot_ms" units="ms">Timestamp (time since system boot).</field>
